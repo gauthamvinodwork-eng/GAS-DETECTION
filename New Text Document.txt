@@ -1,0 +1,39 @@
+int green =4;
+int yellow=16;
+int red =17;
+int buz=2;
+int gas=34;
+void setup() {
+pinMode(green, OUTPUT);
+pinMode(yellow, OUTPUT);
+pinMode(red, OUTPUT);
+pinMode(buz, OUTPUT);
+pinMode(gas,INPUT);
+}
+
+void loop() {
+int a=analogRead(gas);
+  if(a>20 && a<1000)
+    {
+      digitalWrite(green, HIGH);
+      delay(500);
+      digitalWrite(green, LOW);
+      delay(500);
+    }
+  if(a>1001 && a<3000)
+  {
+    digitalWrite(yellow, HIGH);
+    delay(500);
+    digitalWrite(yellow, LOW);
+    delay(500);
+  }
+  if(a>3001 && a<4095)
+  {
+    digitalWrite(red, HIGH);
+    delay(500);
+    digitalWrite(red, LOW);
+    digitalWrite(buz, HIGH);
+    delay(200);
+    digitalWrite(buz, LOW);
+  }
+}
